@@ -1,40 +1,43 @@
 // src/app/page.js
-// Esta es nuestra página de inicio. Actúa como el "director de orquesta".
+// Esta es la nueva estructura profesional.
 
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
+import ImpactChoiceSection from '@/components/ImpactChoiceSection'; // <-- NUEVO
+import ImpactGallery from '@/components/ImpactGallery'; // <-- NUEVO
+import TestimonialsSection from '@/components/TestimonialsSection';
+import MissionSection from '@/components/MissionSection';
+import TransparencySection from '@/components/TransparencySection'; // <-- NUEVO
 import Footer from '@/components/Footer';
-import MissionSection from '@/components/MissionSection'; // Crearemos este también
-import TestimonialsSection from '@/components/TestimonialsSection'; // <-- 1. AÑADE ESTE IMPORT
 
 export default function HomePage() {
   return (
-    // Usamos 'flex flex-col' para asegurarnos de que el footer se empuje hacia abajo
-    <div className="flex flex-col min-h-screen bg-gray-50">
+    <div className="flex flex-col min-h-screen bg-white"> {/* Fondo blanco base */}
       
-      {/* 1. Encabezado */}
       <Header />
 
-      {/* Contenido principal de la página */}
       <main className="flex-grow">
         
-        {/* 2. Sección Hero (La más importante para donaciones) */}
+        {/* 1. ATRACCIÓN: Un mensaje claro y directo */}
         <HeroSection />
 
-        {/* 3. Sección de Misión (Qué hacemos) */}
+        {/* 2. ACCIÓN: Opciones de impacto tangibles */}
+        <ImpactChoiceSection />
+
+        {/* 3. EMOCIÓN: Prueba visual del trabajo */}
+        <ImpactGallery />
+        
+        {/* 4. CONFIANZA SOCIAL: Prueba de testimonios */}
+        <TestimonialsSection />
+
+        {/* 5. PROPÓSITO: Quiénes somos (ahora que confían) */}
         <MissionSection />
 
-        {/* 4. Sección de Testimonios (NUEVA) */}
-        <TestimonialsSection /> {/* <-- 2. AÑADE ESTA LÍNEA */}
-
-        {/* Aquí irían las otras secciones que quieras agregar:
-          - <TestimonialsSection /> (Historias de éxito)
-          - <ImpactSection /> (A quién ayudamos)
-        */}
+        {/* 6. CONFIANZA LÓGICA: Dónde va el dinero */}
+        <TransparencySection />
 
       </main>
 
-      {/* 4. Pie de Página */}
       <Footer />
     </div>
   );

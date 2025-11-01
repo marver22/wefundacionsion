@@ -1,28 +1,58 @@
 // src/components/HeroSection.js
-import DonationButton from './DonationButton'; // Importamos nuestro botón
+import Link from 'next/link';
 
 export default function HeroSection() {
     return (
-        // Usamos un fondo degradado sutil para hacerlo llamativo
+        // Fondo más profesional, menos genérico.
         <section
-            id="donar"
-            className="bg-gradient-to-r from-indigo-50 via-white to-blue-50 py-24 sm:py-32"
+            className="relative bg-gray-900 text-white py-32 sm:py-48"
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                {/* Encabezado principal */}
-                <h1 className="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight">
-                    Transforma Vidas con <span className="text-indigo-600">un Gesto</span> de Amor
+            {/* Imagen de fondo (reemplazar con una foto real de la fundación) */}
+            <div
+                className="absolute inset-0 bg-cover bg-center opacity-40"
+                style={{ backgroundImage: "url('/images/hero-background.jpg')" }}
+            ></div>
+            {/* Capa oscura */}
+            <div className="absolute inset-0 bg-black opacity-30"></div>
+
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+
+                {/* Encabezado Nivel Compassion: Corto, directo, enfocado en el "tú" */}
+                <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight">
+                    Tú puedes <span className="text-indigo-400">Restaurar</span> la Esperanza
                 </h1>
 
-                {/* Subtítulo (La Misión) */}
-                <p className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto">
-                    Tu donación hoy proporciona alimento, esperanza y un futuro mejor
-                    para las familias más necesitadas de nuestra comunidad.
+                <p className="mt-6 text-xl text-gray-200 max-w-3xl mx-auto">
+                    Ayúdanos a llevar ayuda esencial y el amor de Cristo a las familias más vulnerables de nuestra comunidad.
                 </p>
 
-                {/* Botón de Llamada a la Acción (CTA) */}
+                {/* Botón de Llamada a la Acción MODIFICADO */}
                 <div className="mt-12">
-                    <DonationButton />
+                    <Link href="#impacto" passHref>
+                        <button
+                            className="
+                bg-indigo-500 
+                hover:bg-indigo-600 
+                text-white 
+                font-bold 
+                py-4 
+                px-10 
+                rounded-lg 
+                shadow-xl 
+                hover:shadow-2xl 
+                transition 
+                duration-300 
+                ease-in-out 
+                transform 
+                hover:scale-105
+                text-xl
+                uppercase
+                tracking-wider
+              "
+                        >
+                            Elige tu Impacto
+                        </button>
+                    </Link>
                 </div>
             </div>
         </section>

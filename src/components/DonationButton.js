@@ -1,35 +1,37 @@
 // src/components/DonationButton.js
 import Link from 'next/link';
 
-export default function DonationButton({ text = "¡Dona Ahora y Ayuda a una Familia!" }) {
-  // En un proyecto real, 'href' sería la URL de tu plataforma de donación (PayPal, etc.)
-  const donationLink = "https://tu-plataforma-de-donacion.com/link"; 
-  
-  return (
-    <Link href={donationLink} passHref target="_blank" rel="noopener noreferrer">
-      <button
-        className="
+// Lo hacemos más flexible: acepta un 'href' y un 'text'
+export default function DonationButton({
+    href = "https://tu-plataforma-de-donacion.com/link-general",
+    text = "¡Dona Ahora!"
+}) {
+
+    return (
+        <Link href={href} passHref target="_blank" rel="noopener noreferrer">
+            <button
+                className="
+          w-full // Hace que ocupe todo el ancho de su tarjeta
           bg-green-500 
           hover:bg-green-600 
           text-white 
           font-bold 
-          py-4 
-          px-10 
+          py-3 
+          px-6 
           rounded-lg 
-          shadow-xl 
-          hover:shadow-2xl 
+          shadow-lg 
+          hover:shadow-xl 
           transition 
           duration-300 
           ease-in-out 
           transform 
           hover:scale-105
-          text-xl
+          text-lg
           uppercase
-          tracking-wider
         "
-      >
-        {text} 🙏
-      </button>
-    </Link>
-  );
+            >
+                {text} 🙏
+            </button>
+        </Link>
+    );
 }
